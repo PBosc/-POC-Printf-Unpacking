@@ -1,3 +1,4 @@
+// gcc -m32 -O0 -fno-omit-frame-pointer -pie -fpie stack_smashing.c -o stack_smashing
 #define _GNU_SOURCE
 #include <stdio.h>
 #include <stdlib.h>
@@ -42,10 +43,10 @@ after_printf:
 
 
 int main() {
-    const char *arr[] = { "hello", "world", "!!!" };
-    const char *fmt = "%s %s %s\n";
+    const char *arr[] = { "hello", "world", "!!!", "abc", "bonjour" };
+    const char *fmt = "%s %s %s %s %s\n";
 
-    call_printf_from_array(arr, 3, fmt);
+    call_printf_from_array(arr, 5, fmt);
 
     puts("Returned normally after printf!");
 
